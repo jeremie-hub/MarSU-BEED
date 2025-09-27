@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Activities - MarSU College of Education BEED Department</title>
+    <!-- Bootstrap CSS -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="../css/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../css/styles.css" rel="stylesheet">
+        <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <style>
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #003366;
+            --accent-blue: #e6f3ff;
+            --highlight-blue: #99ccff;
+        }
+
+        /* Elegant gradients and styling */
+        .performance-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .performance-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,102,204,0.9), rgba(0,51,102,0.9));
+            z-index: 1;
+        }
+
+        .performance-header * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            color: var(--primary-blue);
+            font-size: 3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--secondary-blue);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 3px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(to right, #ffffff, var(--accent-blue));
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .testimonial-card .card-body {
+            padding: 2rem;
+        }
+
+        .achievement-list .list-group-item {
+            border: none;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.5rem;
+            background: var(--accent-blue);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-list .list-group-item:hover {
+            transform: translateX(10px);
+            background: var(--highlight-blue);
+        }
+    </style>>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../assets/img/beedlogo.png" alt="CICS Logo" height="55" class="me-3">
+                <div class="d-flex flex-column">
+                    <span class="h6 mb-0 text-light fw-bold">College of Education</span>
+                    <small class="text-dark fw-bold">Bachelor of Elementary Education</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html"><b>History</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faculty.html"><b>Faculty Line-up</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="performance.html"><b>Performance</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html"><b>Student Activities</b></a>
+                    </li>
+                  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Activities Header -->
+    <header class="bg-light text-dark text-center py-5" style="margin-top: 90px;">
+        <div class="container">
+            <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700; color: #0d6efd; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);">Performance and Achievements</h2>
+            <h4 class="lead">Excellence in Licensure Examination for Teachers</h4></div>
+    </header>
+
+    <!-- Performance Statistics Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Summary Statistics -->
+                <div class="col-12 mb-5">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h3 class="card-title text-center mb-4">Key Performance Indicators</h3>
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <div class="display-4 text-primary">95%</div>
+                                    <p class="lead">Latest Passing Rate</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="display-4 text-primary">3</div>
+                                    <p class="lead">Top Notchers in 2024</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="display-4 text-primary">89.8%</div>
+                                    <p class="lead">5-Year Average</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Performance Chart -->
+                <div class="col-lg-8">
+                    <div class="card shadow h-100">
+                        <div class="card-body">
+                            <h4 class="card-title">Historical LET Performance</h4>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Top Notchers -->
+                <div class="col-lg-4">
+                    <div class="card shadow h-100">
+                        <div class="card-body">
+                            <h4 class="card-title">Recent Top Notchers</h4>
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item">
+                                    <h6 class="mb-1">Maria Angeles</h6>
+                                    <p class="mb-1">Top 5 - March 2024</p>
+                                    <small class="text-muted">Score: 89.4%</small>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="mb-1">John Rivera</h6>
+                                    <p class="mb-1">Top 8 - September 2023</p>
+                                    <small class="text-muted">Score: 88.9%</small>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="mb-1">Sarah Santos</h6>
+                                    <p class="mb-1">Top 10 - March 2023</p>
+                                    <small class="text-muted">Score: 88.2%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Testimonials -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Success Stories</h3>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/your-video-id" title="Top Notcher Testimony" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Maria Angeles - Top 5 March 2024</h5>
+                            <p class="card-text">Hear about Maria's journey to becoming a top notcher in the LET.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/your-video-id-2" title="Success Story" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">John Rivera - Top 8 September 2023</h5>
+                            <p class="card-text">Listen to John's experience and tips for LET success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Marinduque State University – College of Education (BEED Department). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Performance Chart
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'MarSU-BEED Passing Rate',
+                    data: [85, 87, 90, 92, 95],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.1,
+                    fill: true
+                },
+                {
+                    label: 'National Passing Rate',
+                    data: [72, 75, 73, 76, 74],
+                    borderColor: '#6c757d',
+                    backgroundColor: 'rgba(108, 117, 125, 0.1)',
+                    tension: 0.1,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'LET Performance Comparison'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Passing Rate (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

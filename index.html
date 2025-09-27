@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarSU College of Education - BEED Department</title>
+    <!-- Bootstrap CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --primary-blue-dark: #0b5ed7;
+            --default: #ffff;
+        }
+
+        .hero-section {
+            height: 90vh;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-item {
+            height: 90vh;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .main .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                rgba(150, 171, 204, 0.8),
+                rgba(46, 104, 190, 0.9)
+            );
+            z-index: 1;
+        }
+        
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .navbar {
+            background-color: var(--primary-blue) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue) !important;
+            border-color: var(--primary-blue) !important;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-blue-dark) !important;
+            border-color: var(--primary-blue-dark) !important;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: var(--primary-blue) !important;
+            border-color: var(--primary-blue) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-blue) !important;
+        }
+        
+        .card:hover {
+            border-color: var(--primary-blue);
+            transition: border-color 0.3s ease;
+        }
+        
+        footer {
+            background-color: var(--primary-blue) !important;
+        }
+    </style>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="assets/img/beedlogo.png" alt="CICS Logo" height="55" class="me-3">
+                <div class="d-flex flex-column">
+                    <span class="h6 mb-0 text-light fw-bold">College of Education</span>
+                    <small class="text-dark fw-bold">Bachelor of Elementary Education</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/history.html"><b>History</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/faculty.html"><b>Faculty Line-up</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/performance.html"><b>Performance</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/activities.html"><b>Student Activities</b></a>
+                    </li>
+                  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section main">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" style="width: 12px; height: 12px; border-radius: 50%; margin: 0 6px;"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" style="width: 12px; height: 12px; border-radius: 50%; margin: 0 6px;"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" style="width: 12px; height: 12px; border-radius: 50%; margin: 0 6px;"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('assets/img/landing-bg-1.jpg'); background-position: center 30%;">
+                    <div class="carousel-content d-flex align-items-center h-100">
+                        <div class="container text-center">
+                            <h1 class="display-2 fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Welcome to Marinduque State University</h1>
+                            <p class="lead mb-4" style="font-size: 1.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Excellence, Innovation, and Service for Sustainable Development</p>
+                            <button class="btn btn-primary btn-lg me-3 px-4 py-2" style="font-weight: 600;">Explore Programs</button>
+                            <!-- <button class="btn btn-outline-light btn-lg px-4 py-2" style="font-weight: 600;" data-bs-toggle="modal" data-bs-target="#loginModal">Student Portal</button> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('assets/img/landing-bg-2.jpg'); background-position: center center;">
+                    <div class="carousel-content d-flex align-items-center h-100">
+                        <div class="container text-center">
+                            <h1 class="display-2 fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Innovate. Inspire. Impact.</h1>
+                            <p class="lead mb-4" style="font-size: 1.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Join our vibrant community of innovators and future leaders</p>
+                            <button class="btn btn-primary btn-lg me-3 px-4 py-2" style="font-weight: 600;">Research Center</button>
+                            <button class="btn btn-outline-light btn-lg px-4 py-2" style="font-weight: 600;">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('assets/img/landing-bg-3.jpg'); background-position: center 40%;">
+                    <div class="carousel-content d-flex align-items-center h-100">
+                        <div class="container text-center">
+                            <h1 class="display-2 fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Shape Your Future</h1>
+                            <p class="lead mb-4" style="font-size: 1.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Discover endless possibilities with our diverse academic programs</p>
+                            <button class="btn btn-primary btn-lg me-3 px-4 py-2" style="font-weight: 600;">View Programs</button>
+                            <button class="btn btn-outline-light btn-lg px-4 py-2" style="font-weight: 600;">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+
+
+    <!-- History Section -->
+    <section id="history" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700; color: #0d6efd; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);">Our History</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="lead text-center">The Bachelor of Elementary Education (BEED) program at Marinduque State University has been a cornerstone of educational excellence since its establishment. Our program has consistently produced competent and dedicated educators who serve our communities with distinction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Line-up Section -->
+    <section id="faculty" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700; color: #0d6efd; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);">Our Faculty Line-up</h2>
+            <div class="row g-4">
+                <!-- Sample Faculty Cards -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="assets/img/sdg-logo.png" class="card-img-top" alt="Faculty 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Dr. Juan Dela Cruz</h5>
+                            <p class="card-text">Department Chair</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more faculty cards as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance of Graduates Section -->
+    <section id="performance" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700; color: #0d6efd; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);">Performance of Graduates</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h3>Licensure Examination Performance</h3>
+                    <p class="lead">Our graduates consistently achieve outstanding results in the Licensure Examination for Teachers (LET), demonstrating the excellence of our educational program.</p>
+                    <div class="mt-4">
+                        <canvas id="letPerformanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Key Achievements</h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">Above national passing rate for 5 consecutive years</li>
+                                <li class="list-group-item">Multiple top-notchers in recent years</li>
+                                <li class="list-group-item">High employment rate among graduates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Activities Section -->
+    <section id="activities" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Student Activities</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/img/landing-bg-1.jpg" class="card-img-top" alt="Activity 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Community Outreach</h5>
+                            <p class="card-text">Students engaging in educational activities with local communities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/img/landing-bg-2.jpg" class="card-img-top" alt="Activity 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Teaching Practice</h5>
+                            <p class="card-text">Student teachers gaining hands-on experience in local schools.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/img/landing-bg-3.jpg" class="card-img-top" alt="Activity 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Educational Seminars</h5>
+                            <p class="card-text">Professional development workshops and seminars.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Contact Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-center mb-4">
+                                <img src="assets/img/CICS LOGO-min.png" alt="College Logo" height="100">
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-geo-alt fs-2 text-primary"></i>
+                                    <h5 class="mt-2">Address</h5>
+                                    <p>Marinduque State University<br>Tanza, Boac, Marinduque</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-envelope fs-2 text-primary"></i>
+                                    <h5 class="mt-2">Email</h5>
+                                    <p>beed@MarSU.edu.ph</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-telephone fs-2 text-primary"></i>
+                                    <h5 class="mt-2">Phone</h5>
+                                    <p>(+63) 123-456-7890</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Marinduque State University – College of Education (BEED Department). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Chart.js Implementation
+        const ctx = document.getElementById('letPerformanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'LET Passing Rate (%)',
+                    data: [85, 87, 90, 92, 95],
+                    backgroundColor: 'rgba(13, 110, 253, 0.8)',
+                    borderColor: '#0d6efd',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#0d6efd'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+   
+</body>
+</html>
