@@ -12,6 +12,8 @@
     <link href="../css/styles.css" rel="stylesheet">
         <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js DataLabels plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
      <style>
         :root {
             --primary-blue: #0066cc;
@@ -180,7 +182,7 @@
                             <h3 class="card-title text-center mb-4 fw-bold">Key Performance Indicators</h3>
                             <div class="row text-center">
                                 <div class="col-md-4">
-                                    <div class="display-4 text-primary fw-bold">23.53%</div>
+                                    <div class="display-4 text-primary fw-bold">94.44%</div>
                                     <p class="lead fw-bold">Latest Passing Rate</p>
                                 </div>
                                 <div class="col-md-4">
@@ -188,8 +190,8 @@
                                     <p class="lead fw-bold">Top Notchers</p>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="display-4 text-primary fw-bold">62.70%</div>
-                                    <p class="lead fw-bold">3-Year Average</p>
+                                    <div class="display-4 text-primary fw-bold">63.07%</div>
+                                    <p class="lead fw-bold">7-Year Average</p>
                                 </div>
                             </div>
                         </div>
@@ -216,12 +218,11 @@
                                 <div class="list-group-item">
                                     <h6 class="mb-1 fw-bold">Ulysses De Luna</h6>
                                     <p class="mb-1">Top 10 - March 2024</p>
-                                    <small class="text-muted">Score: 89.4%</small>
                                 </div>
                                 <div class="list-group-item">
                                     <h6 class="mb-1 fw-bold">Hermelyn Pimentel</h6>
                                     <p class="mb-1">Top 10 - September 2016</p>
-                                    <small class="text-muted">Score: 88.9%</small>
+                                    <small class="text-muted">Score: 86.2%</small>
                                 </div>
                                 
                             </div>
@@ -263,6 +264,32 @@
                 <div class="col-md-6">
                     <div class="card shadow">
                         <div class="ratio ratio-16x9">
+                             <video src="../assets/img/testimonial/testimonial 2.mp4" controls></video>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Interview of Ms. Mildred R. Oliva</h5>
+                            <p class="card-text">This is an interview with a successful educator sharing their journey and insights.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="ratio ratio-16x9">
+                            <video src="../assets/img/testimonial/testimonial 1.mp4" controls></video>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Interview of Ms. Geciela R. Parreño</h5>
+                            <p class="card-text">This is the inspiring journey of Ms. Geciela R. Parreño's success in the field of education.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row mt-5">
+                <div class="col-md-12">
+                    <div class="card shadow">
+                        <div class="ratio ratio-16x9">
                             <iframe src="https://www.youtube.com/embed/gBvDDPLZZpg" title="Top Notcher Testimony" allowfullscreen></iframe>
                         </div>
                         <div class="card-body">
@@ -271,20 +298,18 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <div class="card shadow">
                         <div class="ratio ratio-16x9">
-                            <iframe src="https://youtube.com/embed/NpjZOGFq-lc?si=htiW7gXbaOnk8yfg" title="Success Story" allowfullscreen></iframe>
+                            <video src="../assets/img/testimonial/testimonial 1.mp4" controls></video>
                         </div>
                         <div class="card-body">
                             <h5 class="card-title">Apollo Pernia</h5>
                             <p class="card-text">This is the inspiring journey of Apollo's success in the field of education.</p>
                         </div>
                     </div>
-                </div>
-                
+                </div> -->
             </div>
-
 
         </div>
     </section>
@@ -305,35 +330,39 @@
 
         document.addEventListener("DOMContentLoaded", function () {
             const ctx = document.getElementById("letResultsChart").getContext("2d");
+            
+            // Register the DataLabels plugin
+            Chart.register(ChartDataLabels);
 
             new Chart(ctx, {
                 type: "line",
                 data: {
                     labels: [
-                        "Jan 2022",
-                        "Mar 2022",
-                        "Jun 2022",
-                        "Oct 2022",
-                        "Mar 2023",
-                        "Sep 2023",
-                        "Mar 2024",
-                        "Sep 2024"
+                        "2018 (Mar)", "2018 (Sep)", "2019 (Mar)", "2019 (Sep)",
+                        "2021 (Sep)", "2022 (Oct)", "2023 (Mar)", "2023 (Sep)",
+                        "2024 (Mar)", "2024 (Sep)", "2025 (Mar)"
+                        
+
                     ],
                     datasets: [
                         {
                             label: "MarSU BEED Overall Passing %",
-                            data: [85.19, 50.00, 66.67, 57.92, 100.00, null, 55.56, 23.53],
+                            data: [10, 37.86, 12.5, 45.45, 69.81, 88, 100, 100, 85.71, 50, 94.44],
                             borderColor: "blue",
                             backgroundColor: "rgba(0, 0, 255, 0.2)",
                             tension: 0.2,
                             spanGaps: true,
                             fill: false,
                             pointRadius: 5,
-                            pointBackgroundColor: "blue"
+                            pointBackgroundColor: "blue",
+                            datalabels: {
+                                align: 'top',
+                                anchor: 'end'
+                            }
                         },
                         {
                             label: "National Passing %",
-                            data: [56.90, 49.89, 50.62, 54.45, 40.77, null, 46.70, 45.53],
+                            data: [23.62, 20.29, 27.28, 31.34, 55.96, 54.43, 40.76, 47.01, 46.67, 45.51, 46.77],
                             borderColor: "gray",
                             backgroundColor: "rgba(128, 128, 128, 0.2)",
                             tension: 0.2,
@@ -341,13 +370,30 @@
                             fill: false,
                             borderDash: [5, 5],
                             pointRadius: 5,
-                            pointBackgroundColor: "gray"
+                            pointBackgroundColor: "gray",
+                            datalabels: {
+                                align: 'top',
+                                anchor: 'end'
+                            }
                         }
                     ]
                 },
                 options: {
                     responsive: true,
                     plugins: {
+                        datalabels: {
+                            color: function(context) {
+                                return context.dataset.borderColor;
+                            },
+                            font: {
+                                weight: 'bold',
+                                size: 11
+                            },
+                            formatter: function(value) {
+                                return value + '%';
+                            },
+                            padding: 6
+                        },
                         title: {
                             display: true,
                             text: "LET Results (MarSU BEED vs National Passing %)"
@@ -358,6 +404,9 @@
                                     return context.dataset.label + ": " + context.formattedValue + "%";
                                 }
                             }
+                        },
+                        legend: {
+                            position: "top"
                         }
                     },
                     scales: {

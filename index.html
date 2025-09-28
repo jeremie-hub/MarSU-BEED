@@ -83,6 +83,8 @@
     </style>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Regression for trendline -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-trendline"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -313,7 +315,7 @@
                         <div class="card-body">
                             <h4 class="card-title">Key Achievements</h4>
                             <ul class="list-group list-group-flush">
-                                <li class="list-group-item">Above national passing rate for 3 consecutive years</li>
+                                <li class="list-group-item">Above national passing rate for 7 consecutive years</li>
                                 <li class="list-group-item">Multiple top-notchers in recent years</li>
                                 <li class="list-group-item">High employment rate among graduates</li>
                             </ul>
@@ -323,77 +325,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Student Activities Section -->
-    <section id="activities" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="text-center mb-5">Student Activities</h2>
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="assets/img/landing-bg-1.jpg" class="card-img-top" alt="Activity 1">
-                        <div class="card-body">
-                            <h5 class="card-title">Community Outreach</h5>
-                            <p class="card-text">Students engaging in educational activities with local communities.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="assets/img/landing-bg-2.jpg" class="card-img-top" alt="Activity 2">
-                        <div class="card-body">
-                            <h5 class="card-title">Teaching Practice</h5>
-                            <p class="card-text">Student teachers gaining hands-on experience in local schools.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="assets/img/landing-bg-3.jpg" class="card-img-top" alt="Activity 3">
-                        <div class="card-body">
-                            <h5 class="card-title">Educational Seminars</h5>
-                            <p class="card-text">Professional development workshops and seminars.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <!-- <section id="contact" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-5">Contact Us</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="text-center mb-4">
-                                <img src="assets/img/CICS LOGO-min.png" alt="College Logo" height="100">
-                            </div>
-                            <div class="row g-3">
-                                <div class="col-md-4 text-center">
-                                    <i class="bi bi-geo-alt fs-2 text-primary"></i>
-                                    <h5 class="mt-2">Address</h5>
-                                    <p>Marinduque State University<br>Tanza, Boac, Marinduque</p>
-                                </div>
-                                <div class="col-md-4 text-center">
-                                    <i class="bi bi-envelope fs-2 text-primary"></i>
-                                    <h5 class="mt-2">Email</h5>
-                                    <p>beed@MarSU.edu.ph</p>
-                                </div>
-                                <div class="col-md-4 text-center">
-                                    <i class="bi bi-telephone fs-2 text-primary"></i>
-                                    <h5 class="mt-2">Phone</h5>
-                                    <p>(+63) 123-456-7890</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <!-- Footer -->
     <footer class="bg-dark text-white py-4">
@@ -448,66 +379,85 @@
         });
     </script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const ctx = document.getElementById("letResultsBarChart").getContext("2d");
+       document.addEventListener("DOMContentLoaded", function () {
+    const ctx = document.getElementById("letResultsBarChart").getContext("2d");
 
-            new Chart(ctx, {
-                type: "bar",
-                data: {
-                    labels: [
-                        "Jan 2022",
-                        "Mar 2022",
-                        "Jun 2022",
-                        "Oct 2022",
-                        "Mar 2023",
-                        "Sep 2023",
-                        "Mar 2024",
-                        "Sep 2024"
-                    ],
-                    datasets: [
-                        {
-                            label: "MSU BEED Overall Passing %",
-                            data: [85.19, 50.00, 66.67, 57.92, 100.00, null, 55.56, 23.53],
-                            backgroundColor: "rgba(0, 123, 255, 0.7)", // Bootstrap blue
-                            borderColor: "rgba(0, 123, 255, 1)",
-                            borderWidth: 1
-                        }
-                    ]
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: [
+                "2018 (Mar)",
+                "2018 (Sep)",
+                "2019 (Mar)",
+                "2019 (Sep)",
+                "2021 (Sep)",
+                "2022 (Oct)",
+                "2023 (Mar)",
+                "2023 (Sep)",
+                "2024 (Mar)",
+                "2024 (Sep)",
+                "2025 (Mar)"
+            ],
+            datasets: [
+                {
+                    label: "MSU BEED Overall Passing %",
+                    data: [10, 37.86, 12.5, 45.45, 69.81, 88, 100, 100, 85.71, 50, 94.44],
+                    backgroundColor: "rgba(0, 123, 255, 0.7)", // Bootstrap blue
+                    borderColor: "rgba(0, 123, 255, 1)",
+                    borderWidth: 1,
+                    order: 2
                 },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        title: {
-                            display: true,
-                            text: "MSU BEED Overall LET Results (2022–2024)"
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    return context.dataset.label + ": " + context.formattedValue + "%";
-                                }
-                            }
-                        }
+                {
+                    label: 'Trend Line',
+                    data: [10, 37.86, 12.5, 45.45, 69.81, 88, 100, 100, 85.71, 50, 94.44],
+                    type: 'line',
+                    fill: false,
+                    borderColor: 'rgba(65, 105, 225, 1)', /* Royal Blue */
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    trendlineLinear: {
+                        style: "rgba(65, 105, 225, 1)", /* Royal Blue */
+                        lineStyle: "dotted",
+                        width: 2
                     },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 110,
-                            title: {
-                                display: true,
-                                text: "Passing Percentage (%)"
-                            }
-                        },
-                        x: {
-                            title: {
-                                display: true,
-                                text: "Examination Period"
-                            }
+                    order: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: "MSU BEED Overall LET Results (2018–2025)"
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return context.dataset.label + ": " + context.formattedValue + "%";
                         }
                     }
                 }
-            });
-        });
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 110,
+                    title: {
+                        display: true,
+                        text: "Passing Percentage (%)"
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Examination Period"
+                    }
+                }
+            }
+        }
+    });
+});
     </script>
    
 </body>
